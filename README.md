@@ -1,0 +1,19 @@
+# Kendra Holloway portfolio
+
+One-page portfolio site for Kendra Holloway (Premiere design), served by GitHub Pages at https://kendraholloway.github.io/portfolio/.
+
+- `index.html`: the site
+- `thanks.html`: page shown after the callback form is sent
+- `assets/`: photos, book covers, logos and reel stills
+
+## Callback form
+
+The form sends each request to Kendra's inbox through FormSubmit. A small script at the bottom of `index.html` sends it in the background (FormSubmit's AJAX endpoint), shows "Sending to Kendra…" on the button, then opens `thanks.html` on this site. If sending fails, visitors see a message with Kendra's phone and email instead, never FormSubmit's own page.
+
+With JavaScript turned off, the form falls back to a normal post. That uses the hidden `_next` field, which must be the full address of `thanks.html` (FormSubmit ignores relative paths). If the site's address changes, for example to a custom domain, update `_next` in `index.html`.
+
+The form also sends `_captcha=false`, so visitors go straight to the thank-you page; the hidden `_honey` field still filters bots.
+
+## Representation
+
+The Representation card in the contact section is hidden in a comment in `index.html`. Uncomment it and fill in the agent or manager details when there are some.
