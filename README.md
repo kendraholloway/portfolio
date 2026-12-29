@@ -22,3 +22,10 @@ The Representation card in the contact section is hidden in a comment in `index.
 ## QR page
 
 `qr/` is a hidden page for events: Kendra opens `/qr/` on her phone and people scan the code to reach the site. It is not linked from the site and is marked `noindex`. The code in `qr/kendra-qr.svg` holds the site's address, so if the address changes (for example a custom domain), the code must be regenerated with the new address and the link under it updated in `qr/index.html`.
+
+## Search and sharing
+
+- `index.html` has the page title, description, canonical address, sharing tags (Open Graph and Twitter) and structured data about Kendra. If the address changes, update every `kendraholloway.github.io/portfolio` in `index.html`, `sitemap.xml` and `robots.txt`.
+- `assets/share.jpg` (1200 by 630) is the picture shown when the site is shared.
+- `sitemap.xml` lists the home page only. `qr/`, `thanks.html` and `404.html` are kept out of search with `noindex`.
+- `404.html` is shown for any address on the site that doesn't exist.
