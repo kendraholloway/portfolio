@@ -39,3 +39,8 @@ The custom domain was taken off on Dec 29, 2026 because its DNS still pointed to
 - CNAME for www: kendraholloway.github.io
 
 Once those show up (usually within an hour), enter kendraholloway.info under Settings > Pages > Custom domain, wait for the check to pass, then tick Enforce HTTPS. After that, update `_next`, the canonical and sharing addresses, `sitemap.xml`, `robots.txt` and the QR code to the new domain.
+
+## Photos, union logos and reels (Dec 29, 2026)
+- Main-page photos load straight away (no lazy loading). Some photos showed as empty boxes in Safari on a Mac; only the full-size lightbox copies still wait until opened. A small script retries any photo that fails once.
+- Union logos sit on the dark page background. `logo-sag-dark.png` and `logo-equity-dark.png` are cream versions made from the originals; the APA logo is already light.
+- Reels play on this site in a pop-up player (`#rv-v01` to `#rv-v10`). The clips still stream from Kendra's Squarespace video storage (HLS). If that Squarespace site is closed, the clips stop playing: put the original video files in `assets/video/` and point each `<source>` at them (MP4, H.264).
