@@ -42,5 +42,5 @@ Once those show up (usually within an hour), enter kendraholloway.info under Set
 
 ## Photos, union logos and reels (Dec 29, 2026)
 - Main-page photos load straight away (no lazy loading). Some photos showed as empty boxes in Safari on a Mac; only the full-size lightbox copies still wait until opened. A small script retries any photo that fails once.
-- Union logos sit on the dark page background. `logo-sag-dark.png` and `logo-equity-dark.png` are cream versions made from the originals; the APA logo is already light.
+- Union logos sit on the dark page background in white, as SAG-AFTRA's and Equity's guidelines ask for dark backgrounds. `logo-sag-white.png` and `logo-equity-white.png` are stopgaps made from the old site's cutouts. Replace them with the official white files: Equity's are at actorsequity.org/news/logos (members in good standing may use the logo); SAG-AFTRA sends its logo on request (info@sagaftra.org). APA has no public download (member area).
 - Reels play on this site in a pop-up player (`#rv-v01` to `#rv-v10`). The clips still stream from Kendra's Squarespace video storage (HLS). If that Squarespace site is closed, the clips stop playing: put the original video files in `assets/video/` and point each `<source>` at them (MP4, H.264).
