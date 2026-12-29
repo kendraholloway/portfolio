@@ -29,3 +29,13 @@ The Representation card in the contact section is hidden in a comment in `index.
 - `assets/share.jpg` (1200 by 630) is the picture shown when the site is shared.
 - `sitemap.xml` lists the home page only. `qr/`, `thanks.html` and `404.html` are kept out of search with `noindex`.
 - `404.html` is shown for any address on the site that doesn't exist.
+
+## Custom domain (kendraholloway.info)
+
+The custom domain was taken off on Dec 29, 2026 because its DNS still pointed to Wix. To add it back, first set these records in the Wix account that manages kendraholloway.info (Domains > kendraholloway.info > Manage DNS Records):
+
+- A records for @ (the main domain): 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (remove Wix's own A records)
+- Optional AAAA records for @: 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153
+- CNAME for www: kendraholloway.github.io
+
+Once those show up (usually within an hour), enter kendraholloway.info under Settings > Pages > Custom domain, wait for the check to pass, then tick Enforce HTTPS. After that, update `_next`, the canonical and sharing addresses, `sitemap.xml`, `robots.txt` and the QR code to the new domain.
