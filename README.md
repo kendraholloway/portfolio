@@ -17,3 +17,8 @@ The form also sends `_captcha=false`, so visitors go straight to the thank-you p
 ## Representation
 
 The Representation card in the contact section is hidden in a comment in `index.html`. Uncomment it and fill in the agent or manager details when there are some.
+
+
+## QR page
+
+`qr/` is a hidden page for events: Kendra opens `/qr/` on her phone and people scan the code to reach the site. It is not linked from the site and is marked `noindex`. The code in `qr/kendra-qr.svg` holds the site's address, so if the address changes (for example a custom domain), the code must be regenerated with the new address and the link under it updated in `qr/index.html`.
