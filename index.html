@@ -428,13 +428,13 @@ button.send:active{transform:scale(.97)}
  <form class="form" action="https://api.web3forms.com/submit" method="POST" aria-label="Request a callback">
   <input type="hidden" name="access_key" value="13b2f70d-27d4-480c-9a14-73a0047d64b8">
   <input type="hidden" name="subject" value="New callback request from your website">
-  <input type="hidden" name="from_name" value="Kendra Holloway website">
+  <input type="hidden" name="from_name" value="Kendra Holloway Website">
   <input type="hidden" name="redirect" value="https://kendraholloway.github.io/portfolio/thanks.html">
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
   
   <div class="row2"><label><span class="lt">First name <span class="req">*</span></span><input id="first" name="First name" autocomplete="given-name" required></label>
   <label>Last name<input id="last" name="Last name" autocomplete="family-name"></label></div>
-  <div class="row2"><label><span class="lt">Email <span class="req">*</span></span><input id="email" name="email" type="email" autocomplete="email" required></label>
+  <div class="row2"><label><span class="lt">Email <span class="req">*</span></span><input id="email" name="Email" type="email" autocomplete="email" required></label>
   <label>Phone for the callback<input id="phone" name="Phone" type="tel" autocomplete="tel"></label></div>
   <div class="row2"><label>Project type<select id="type" name="Project type"><option>Film or television</option><option>Theater</option><option>Commercial</option><option>Voiceover or audiobook</option><option>The Melanated Archives</option><option>Something else</option></select></label>
   <label>Best time to call<select id="time" name="Best time to call"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option></select></label></div>
@@ -465,7 +465,10 @@ button.send:active{transform:scale(.97)}
     if(form.classList.contains('is-sending'))return;
     err.hidden=true;
     form.classList.add('is-sending');btn.disabled=true;btn.setAttribute('aria-busy','true');
-    var data={};new FormData(form).forEach(function(v,k){if(k!=='redirect')data[k]=v;});
+    var data={};new FormData(form).forEach(function(v,k){if(k!=='redirect')data[k]=typeof v==='string'?v.trim():v;});
+    var who=[data['First name'],data['Last name']].filter(Boolean).join(' ');
+    if(who)data.subject='New callback request from '+who;
+    if(data.Email)data.replyto=data.Email;
     var ctrl=window.AbortController?new AbortController():null;
     var timer=setTimeout(function(){if(ctrl)ctrl.abort();},25000);
     fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
