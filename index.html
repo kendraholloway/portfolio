@@ -425,12 +425,12 @@ button.send:active{transform:scale(.97)}
  <!-- Representation card: removed Dec 29, 2026 (no agent yet). To restore, add inside the cards block:
   <div class="cc"><b>Representation</b><span>Agent or manager details to come</span><i>Placeholder</i></div>
  -->
- <form class="form" action="https://formsubmit.co/kendralashay89@gmail.com" method="POST" aria-label="Request a callback">
-  <input type="hidden" name="_subject" value="New callback request from your website">
-  <input type="hidden" name="_template" value="table">
-  <input type="hidden" name="_captcha" value="false">
-  <input type="hidden" name="_next" value="https://kendraholloway.github.io/portfolio/thanks.html">
-  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <form class="form" action="https://api.web3forms.com/submit" method="POST" aria-label="Request a callback">
+  <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+  <input type="hidden" name="subject" value="New callback request from your website">
+  <input type="hidden" name="from_name" value="Kendra Holloway website">
+  <input type="hidden" name="redirect" value="https://kendraholloway.github.io/portfolio/thanks.html">
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
   
   <div class="row2"><label><span class="lt">First name <span class="req">*</span></span><input id="first" name="First name" autocomplete="given-name" required></label>
   <label>Last name<input id="last" name="Last name" autocomplete="family-name"></label></div>
@@ -454,18 +454,18 @@ button.send:active{transform:scale(.97)}
 
 <script>
 (function(){
-  var form=document.querySelector('form.form[action*="formsubmit.co/"]');
+  var form=document.querySelector('form.form[action*="web3forms.com"]');
   if(!form||!window.fetch||!window.FormData)return;
   form.classList.add('js');
   var btn=form.querySelector('button.send'),err=form.querySelector('.ferr');
-  var endpoint=form.action.replace('formsubmit.co/','formsubmit.co/ajax/');
+  var endpoint=form.action;
   var thanks=new URL('thanks.html',location.href).href;
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(form.classList.contains('is-sending'))return;
     err.hidden=true;
     form.classList.add('is-sending');btn.disabled=true;btn.setAttribute('aria-busy','true');
-    var data={};new FormData(form).forEach(function(v,k){if(k!=='_next')data[k]=v;});
+    var data={};new FormData(form).forEach(function(v,k){if(k!=='redirect')data[k]=v;});
     var ctrl=window.AbortController?new AbortController():null;
     var timer=setTimeout(function(){if(ctrl)ctrl.abort();},25000);
     fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctrl?ctrl.signal:undefined})
@@ -480,10 +480,8 @@ button.send:active{transform:scale(.97)}
   var errText=err.textContent;
   function fail(m){
     m=m?String(m):'';
-    if(window.console)console.warn('Form not sent:',m||'no answer from FormSubmit');
-    err.textContent=/activat/i.test(m)
-      ?'This form is waiting for a one-time activation, so your message didn\u2019t send yet. Your answers are still here. Please try again a little later.'
-      :errText+(m?' ('+m.replace(/<[^>]*>/g,'').slice(0,160)+')':'');
+    if(window.console)console.warn('Form not sent:',m||'no answer from the form service');
+    err.textContent=errText+(m?' ('+m.replace(/<[^>]*>/g,'').slice(0,160)+')':'');
     form.classList.remove('is-sending');btn.disabled=false;btn.removeAttribute('aria-busy');
     err.hidden=false;err.scrollIntoView({block:'nearest',behavior:'smooth'});
   }

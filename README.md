@@ -8,11 +8,11 @@ One-page portfolio site for Kendra Holloway (Premiere design), served by GitHub 
 
 ## Callback form
 
-The form sends each request to Kendra's inbox through FormSubmit. A small script at the bottom of `index.html` sends it in the background (FormSubmit's AJAX endpoint), shows "Sending to Kendra…" on the button, then opens `thanks.html` on this site. If sending fails, visitors see a message with Kendra's phone and email instead, never FormSubmit's own page.
+The form sends each request to Kendra's inbox through Web3Forms (moved from FormSubmit on Dec 30, 2026, when formsubmit.co stopped resolving). The hidden `access_key` field holds the key Web3Forms emailed to Kendra; it is meant to be public. A small script at the bottom of `index.html` sends the form in the background to `https://api.web3forms.com/submit`, shows "Sending to Kendra…" on the button, then opens `thanks.html` on this site. If sending fails, visitors stay on the page and see a short message with Web3Forms' reason in brackets.
 
-With JavaScript turned off, the form falls back to a normal post. That uses the hidden `_next` field, which must be the full address of `thanks.html` (FormSubmit ignores relative paths). If the site's address changes, for example to a custom domain, update `_next` in `index.html`.
+With JavaScript turned off, the form falls back to a normal post and Web3Forms sends visitors to the hidden `redirect` address, the full address of `thanks.html`. If the site's address changes, for example to a custom domain, update `redirect` in `index.html`.
 
-The form also sends `_captcha=false`, so visitors go straight to the thank-you page; the hidden `_honey` field still filters bots.
+The hidden `botcheck` checkbox filters simple bots. Web3Forms' free plan allows 250 submissions a month.
 
 ## Representation
 
