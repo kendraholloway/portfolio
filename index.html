@@ -473,11 +473,17 @@ button.send:active{transform:scale(.97)}
       .then(function(res){
         clearTimeout(timer);
         if(res.ok&&String(res.j.success)==='true'){location.assign(thanks);return;}
-        fail();
+        fail(res.j&&res.j.message);
       })
       .catch(function(){clearTimeout(timer);fail();});
   });
-  function fail(){
+  var errText=err.textContent;
+  function fail(m){
+    m=m?String(m):'';
+    if(window.console)console.warn('Form not sent:',m||'no answer from FormSubmit');
+    err.textContent=/activat/i.test(m)
+      ?'This form is waiting for a one-time activation, so your message didn\u2019t send yet. Your answers are still here. Please try again a little later.'
+      :errText+(m?' ('+m.replace(/<[^>]*>/g,'').slice(0,160)+')':'');
     form.classList.remove('is-sending');btn.disabled=false;btn.removeAttribute('aria-busy');
     err.hidden=false;err.scrollIntoView({block:'nearest',behavior:'smooth'});
   }
